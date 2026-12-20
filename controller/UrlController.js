@@ -3,6 +3,7 @@ import Url from '../models/UrlSchema.js';
 import { nanoid } from 'nanoid';
 import mongoose from 'mongoose';
 
+
 export const shortenUrl = async (req, res) => {
   // console.log(req?.user)
   const { longUrl } = req.body;
@@ -154,3 +155,25 @@ export const getAnalytics = async (req, res) => {
     });
   }
 };
+
+export const deleteUrl = async (req, res) => {
+  try{
+      const user_id = req?.user?.id;
+      const url_id = req.params.id;
+      const deletedUrl = await Url.findByIdAndDelete({_id : url_id, user_id : user_id});
+      if(!deletedUrl){
+        return res.status(400).json({
+          message : "Error in Deleting URL!"
+        });
+      } 
+
+      return res.status(200).json({
+        message : "User deleted successfully!"
+      });
+  }catch(error){
+    res.status(500).json({
+      message: "Server Error!",
+      error: error.message,
+    });
+  }
+}

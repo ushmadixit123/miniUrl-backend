@@ -11,7 +11,7 @@ import jwt from "jsonwebtoken";
         console.log("token : ", process.env.JWT_SECRET);
 
         const decode = jwt.verify(token , process.env.JWT_SECRET);
-
+        
 
         req.user = decode;
         next();

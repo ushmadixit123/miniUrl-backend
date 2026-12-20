@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const connectDB = async () => {
     try {
         console.log('🔄 Attempting to connect to MongoDB...');
-        console.log('🔗 Connection string check:', process.env.MONGO_DB_URI ? 'Found' : 'Missing');
+        console.log('🔗 Connection string check:', process.env.DEV_MONGO_URI ? 'Found' : 'Missing');
         
         // Add connection event listeners for debugging
         mongoose.connection.on('connecting', () => {
@@ -22,7 +22,7 @@ const connectDB = async () => {
             console.log('🔌 Mongoose disconnected');
         });
 
-        const conn = await mongoose.connect(process.env.MONGO_DB_URI, {
+        const conn = await mongoose.connect(process.env.DEV_MONGO_URI, {
             serverSelectionTimeoutMS: 60000, // Increase to 60 seconds
             socketTimeoutMS: 45000,
             connectTimeoutMS: 60000,
